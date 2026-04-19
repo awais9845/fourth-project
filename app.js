@@ -1,22 +1,28 @@
+import e from "express";
 import express from "express";
 
 const app = express();
 
 app.use(express.json());
 
-// app.get("/", (req, res, next) => {
-//   res.send("error handlin");
-//     next();
-// });
-// app.use((req, res) => {
-//   console.log("next");
-//   //   res.send("next");
-// });
-
-app.get("/test", (req, res, next) => {
-  next({ message: "something went wrong!" });
+app.get("/user", (req, res, next) => {
+  try {
+    throw new Error("Something went wrong");
+  } catch (err) {
+    next(err);
+  }
+});
+app.use((err, req, res, next) => {
+  console.log(err.message);
+  res.json({
+    message: err.message,
+  });
 });
 
-app.use((error, req, res, nex) => {
+// app.get("/test", (req, res, next) => {
+//   next({ message: "something went wrong!" });
+// });
+
+app.listen(3000, () => {
   console.log("http://localhost:3000");
 });
